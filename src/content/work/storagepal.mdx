@@ -13,23 +13,33 @@ url: https://storagepal.fr
 video:
   src: /media/storagepal-launch.mp4
   poster: ../../assets/media/storagepal-launch.jpg
+videos:
+  - src: /media/storagepal-booking-bar.mp4
+    poster: ../../assets/media/storagepal-booking-bar.jpg
+    caption: The booking bar on a phone, from the empty bar to the summary
 shots:
-  - src: ../../assets/work/storagepal-catalogue.png
-    alt: Catalog categories and item selection
-  - src: ../../assets/work/storagepal-checkout.png
-    alt: Payment details together on one page
+  - src: ../../assets/work/storagepal-booking-bar.png
+    alt: The booking bar on a phone, filled in with the items, the drop-off, and the day
+  - src: ../../assets/work/storagepal-booking-summary.png
+    alt: The booking summary before payment, with what, how, and when on one screen
   - src: ../../assets/work/storagepal-ai-cart.png
     alt: A proposed cart that the customer can review and edit
   - src: ../../assets/work/storagepal-transport.png
     alt: A collection quote based on the address details
+  - src: ../../assets/work/storagepal-catalogue.png
+    alt: Catalog categories and item selection
+  - src: ../../assets/work/storagepal-checkout.png
+    alt: Payment details together on one page
 ---
 
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import before from '../../assets/work/storagepal-catalogue-2024.png';
-import after from '../../assets/work/storagepal-catalogue-grid.png';
+import catalog2024 from '../../assets/work/storagepal-catalogue-2024.png';
 import checkout from '../../assets/work/storagepal-checkout.png';
 import transport from '../../assets/work/storagepal-transport.png';
+import bookingBar from '../../assets/work/storagepal-booking-bar.png';
+import bookingWhat from '../../assets/work/storagepal-booking-what.png';
+import crm from '../../assets/work/storagepal-crm.png';
 import { evidence } from '../../data/evidence';
 import Potion from '../../components/pop/Potion.astro';
 
@@ -49,14 +59,14 @@ Customers were booking collections and paying invoices when I joined, and staff 
 
 I also built the [warehouse app](/work/sps/) end to end.
 
-## Work from what people ask for
+## Work next to the people who use it
 
-I talk with customers, customer care, the operations team, and the CEO every day, and most of my changes start with them.
+I talk with customers, customer care, the operations team, and the CEO every day, and I watch recordings of real visits to the site. Customers never ask for a feature, so I guess what would help from what I see. For a month in 2026 I took over customer care myself, and changed its emails, tools, and screens.
 
 <div class="post-cards not-prose">
-  <div class="card fx"><span class="post-icon"><Icon name="ph:users" aria-hidden="true" /></span><h3>Customers</h3><p>I rewrote our emails to answer what they asked by phone, and added the warehouse map and entrance photos.</p></div>
+  <div class="card fx"><span class="post-icon"><Icon name="ph:users" aria-hidden="true" /></span><h3>Customers</h3><p>Our emails were missing what customers kept calling about, so I rewrote them and added the warehouse map and entrance photos.</p></div>
   <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:headset" aria-hidden="true" /></span><h3>Customer care</h3><p>They find a caller by phone number and see what's stored, what's owed, and the next bill on one screen.</p></div>
-  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:warehouse" aria-hidden="true" /></span><h3>Operations team</h3><p>I update the warehouse app when they ask, and built the collection pricing with the transport team.</p></div>
+  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:warehouse" aria-hidden="true" /></span><h3>Operations team</h3><p>I keep the warehouse app up to date for them, and built the collection pricing with the transport team.</p></div>
 </div>
 
 <dl class="post-figures not-prose">
@@ -107,17 +117,6 @@ The catalog ran the same database queries for every visitor. I cut the number of
       <li>Custom items, kept out of the shared cache</li>
     </ul>
   </div>
-</div>
-
-<div class="comparison not-prose">
-  <figure>
-    <div class="comparison-image"><Image src={before} alt="Earlier StoragePal catalog with a dense item list" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
-    <figcaption><strong>Before:</strong> a dense list that reloaded its data on every visit.</figcaption>
-  </figure>
-  <figure>
-    <div class="comparison-image"><Image src={after} alt="Updated StoragePal catalog with grouped items and product photos" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
-    <figcaption><strong>After:</strong> grouped products, built from shared cached data.</figcaption>
-  </figure>
 </div>
 
 ## Make payment retries safe
@@ -225,3 +224,64 @@ In November 2026 I spent about two and a half weeks moving the platform off year
   <div class="fx" style="--d:70ms"><dt>{evidence.storagepal.upgrade.invoiceExport}</dt><dd>for the invoice export, which never finished before.</dd></div>
   <div class="fx" style="--d:140ms"><dt><span class="post-was">{evidence.storagepal.upgrade.testsBefore} <span class="to">→</span></span> {evidence.storagepal.upgrade.testsAfter}</dt><dd>unit tests</dd></div>
 </dl>
+
+## Let customers book on the page they land on
+
+In November 2026 I replaced the WordPress site and the separate shop with one website on the platform, and built a booking bar for its homepage and landing pages. Customers put their order together there, in French or English, on the page they arrived on.
+
+<div class="comparison not-prose">
+  <figure>
+    <div class="comparison-image"><Image src={catalog2024} alt="StoragePal catalog in October 2024 on a phone: a long list of items, each with its own quantity field" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
+    <figcaption><strong>Before:</strong> the 2024 catalog, a long list of items on its own page.</figcaption>
+  </figure>
+  <figure>
+    <div class="comparison-image"><Image src={bookingBar} alt="StoragePal booking bar on a phone, filled in: two suitcases and three boxes, drop-off, and a Saturday morning slot" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
+    <figcaption><strong>After:</strong> the booking bar on the page itself, with what, how, when, and the monthly price.</figcaption>
+  </figure>
+</div>
+
+<div class="post-media not-prose fx">
+  <div class="post-screen-img"><Image src={bookingWhat} alt="The What step of the StoragePal booking bar on a phone: items found by search, with the monthly price at the bottom" widths={[240, 480]} sizes="200px" /></div>
+  <div>
+    <h3>Four steps in one bar</h3>
+    <ul class="post-checks">
+      <li>What: search or describe the items, and the monthly price updates</li>
+      <li>How: drop-off, collection, or shipping</li>
+      <li>When: the day and the time slot</li>
+      <li>Summary: one screen to check before paying</li>
+    </ul>
+  </div>
+</div>
+
+## Bring customer care into the platform
+
+Customer care answered customers in HubSpot. In December 2026 I built our own CRM inside the platform to replace it, so each conversation sits beside what the customer stores, their orders, and their invoices. The plan covered email, website chat, and a call log. I shipped email first and kept the rest switched off until each part is tested.
+
+<div class="post-cards not-prose">
+  <div class="card fx"><span class="post-icon"><Icon name="ph:clock-counter-clockwise" aria-hidden="true" /></span><h3>History kept</h3><p>Past conversations were copied from HubSpot into our own database.</p></div>
+  <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:envelope-simple" aria-hidden="true" /></span><h3>Email first</h3><p>The team has answered customer email from it since December 18, 2026.</p></div>
+  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:toggle-left" aria-hidden="true" /></span><h3>Off until tested</h3><p>Website chat, the call log, and sending to many customers are built and stay switched off for now.</p></div>
+</div>
+
+<figure class="post-shot not-prose fx">
+  <Image src={crm} alt="StoragePal CRM: a list of conversations, one open with its message, and a panel with the customer's storage, orders, and invoices" widths={[640, 1100, 1720]} sizes="(max-width: 767px) 100vw, 860px" />
+  <figcaption>The CRM on a test copy with made-up customers: the conversation beside the customer's storage, orders, and invoices.</figcaption>
+</figure>
+
+## Let AI prepare the change, and keep the decision
+
+In October 2026 I took over our Google Ads. The account's goal was the checkout start, so I made it the paid order, and our own server now records where each order comes from: an ad click, a search, or ChatGPT.
+
+My first changes went too fast to measure. So I built checks in code around the account. Claude now reads the numbers and prepares each change, and can't apply one by itself.
+
+<figure class="post-flow card not-prose fx">
+  <ol>
+    <li class="post-flow-node"><span class="post-icon"><Icon name="ph:eye" aria-hidden="true" /></span><strong>Read</strong><span>Claude reads the ads, the analytics, and the orders through read-only tools.</span></li>
+    <li class="post-flow-link"><Icon name="px-arrow-right" aria-hidden="true" /></li>
+    <li class="post-flow-node"><span class="post-icon"><Icon name="ph:list-checks" aria-hidden="true" /></span><strong>Propose</strong><span>It writes each change as a list, with the date its result will be read.</span></li>
+    <li class="post-flow-link"><Icon name="px-arrow-right" aria-hidden="true" /></li>
+    <li class="post-flow-node"><span class="post-icon"><Icon name="ph:shield-check" aria-hidden="true" /></span><strong>Check</strong><span>17 checks in code run on the list. A failed check stops it.</span></li>
+    <li class="post-flow-link"><Icon name="px-arrow-right" aria-hidden="true" /></li>
+    <li class="post-flow-node"><span class="post-icon"><Icon name="ph:seal-check" aria-hidden="true" /></span><strong>Approve</strong><span>I approve it and a script applies it. Claude has no other way to change the account.</span></li>
+  </ol>
+</figure>

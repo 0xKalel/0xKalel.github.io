@@ -37,7 +37,7 @@ const sectionTitle = { experience: 'Experience', projects: 'Independent product'
   <header class="border-b border-line pb-4">
     <h1 class="text-[24pt] leading-none font-bold tracking-tight">{profile.name}</h1>
     <p class="mt-2 text-[12pt] font-semibold text-accent">{role.headline}</p>
-    <p class="mt-3 text-[9.5pt] text-muted">{profile.location}{' · '}{profile.workMode}</p>
+    <p class="mt-3 text-[9.5pt] text-muted">{profile.location}{' · '}{role.workMode ?? profile.workMode}</p>
     <p class="mt-1 flex flex-wrap gap-y-1 text-[9.5pt] text-muted">
       {contacts.map((c, i) => (
         <span><a href={c.href} class="underline decoration-line underline-offset-2">{c.label}</a>{i < contacts.length - 1 && <span aria-hidden="true">{' · '}</span>}</span>

@@ -3,7 +3,7 @@
  *  portcullis, and a pressure plate in front. The arch shape comes from --arch and --aspect on an
  *  ancestor (see lib/arch.ts); the styles live with the other castle materials in global.css. */
 import { Image } from 'astro:assets';
-import spCatalog from '../../assets/work/storagepal-catalogue-grid.png';
+import spBar from '../../assets/work/storagepal-booking-bar.png';
 import ravenPreview from '../../assets/work/ravenclip-preview-portrait.png';
 
 export type GateId = 'storagepal' | 'sps' | 'ravenclip';
@@ -28,7 +28,7 @@ const Tag = href ? 'a' : 'span';
     <span class="gate-hole">
       <span class="gate-view">
         {/* Lazy, so the hero of another design (hidden) never downloads them; shown, they load at once. */}
-        {id === 'storagepal' && <Image src={spCatalog} alt="" widths={[200, 400, 600]} sizes={sizes} />}
+        {id === 'storagepal' && <Image src={spBar} alt="" widths={[200, 400, 600]} sizes={sizes} />}
         {id === 'sps' && <span class="gate-grid">{Array.from({ length: 120 }, () => <span />)}</span>}
         {id === 'ravenclip' && <Image src={ravenPreview} alt="" widths={[200, 400, 600]} sizes={sizes} />}
       </span>

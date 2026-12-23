@@ -11,8 +11,18 @@ function score(bullet: Bullet, focus: Role['focus']): number {
 
 const byWeight = (x: Bullet, y: Bullet) => (y.weight ?? 0) - (x.weight ?? 0);
 
-/** Keep the most relevant bullets for this role, then show them strongest first. Never returns an empty list. */
+/** A tailored CV names its bullets (role.pick): those, in that order. Otherwise keep the most relevant
+ *  bullets for this role, then show them strongest first. Never returns an empty list. */
 function pick(entry: Entry, role: Role, limit: number): Entry {
+  const ids = role.pick?.[entry.id];
+  if (ids?.length) {
+    const named = ids.map((id) => {
+      const bullet = entry.bullets.find((b) => b.id === id);
+      if (!bullet) throw new Error(`CV role "${role.slug}" picks bullet "${id}", which "${entry.id}" does not have.`);
+      return bullet;
+    });
+    return { ...entry, bullets: named };
+  }
   const ranked = entry.bullets
     .map((b) => ({ b, s: score(b, role.focus) }))
     .sort((x, y) => y.s - x.s || byWeight(x.b, y.b));

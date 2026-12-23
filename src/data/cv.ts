@@ -8,6 +8,8 @@ import { evidence } from './evidence';
 export type Tag = 'lead' | 'ai' | 'founder' | 'freelance' | 'laravel' | 'frontend' | 'perf' | 'customer';
 
 export interface Bullet {
+  /** Lets a tailored CV name this bullet (Role.pick). */
+  id?: string;
   text: string;
   tags: Tag[];
   /** How strong the bullet is. Breaks ties when picking, and orders the picked bullets. Higher = earlier. */
@@ -48,39 +50,82 @@ export const experience: Entry[] = [
     intro:
       'Storage company with collection and delivery by partner vans.',
     stack: 'PHP (Neos Flow, Laravel), React, MariaDB, Redis, Stripe, AWS, Cloudflare, Google Maps, GA4, Gemini, Docker, CI/CD',
-    // Seven broad bullets of similar weight, each joining related work, so none repeats another; roles.ts picks five.
+    // Broad bullets of similar weight, each joining related work. Every CV names the ones it shows (Role.pick),
+    // so no CV shows the same item twice: 'orders' already names the assistant, so it never sits beside 'assistant',
+    // and 'checkout' is 'orders' without it.
     bullets: [
       {
-        text: "Own all of StoragePal's software (booking website, staff admin tool, warehouse app), from planning to production support.",
+        id: 'own',
+        text: "Own all of StoragePal's software (website and booking, staff admin tool, warehouse app) from planning to production support, plus its servers, analytics, and Google Ads.",
         tags: ['lead', 'founder', 'freelance', 'laravel'], weight: 10,
       },
       {
         // Forward-deployed CV only. Timing, not cause: see evidence.storagepal.arrivalCallsDown.
+        id: 'customers',
         text: `Work with customers, customer care, the operations team, and the CEO every day. After I rewrote our emails in August 2026, calls asking how to find the warehouse fell **${evidence.storagepal.arrivalCallsDown}** the next month.`,
         tags: ['customer'], weight: 9.8,
       },
       {
         // The releases and the orders share a timeline; the bullet claims the timing, not the cause.
+        id: 'orders',
         text: `Launched new collection pricing, a one-page checkout, and an AI shopping assistant (Sep 2025 - Jul 2026). Orders were **${evidence.storagepal.ordersUp} higher** from Oct 2025 to Sep 2026 than the year before I joined (${evidence.storagepal.ordersUpNonLuggage} excluding luggage storage).`,
         tags: ['lead', 'founder', 'freelance'], weight: 9.5,
       },
       {
         // November 2026. Wording rules: section 7 of the platform upgrade brief (kept outside this repo)
         // ("no maintenance window", never "zero downtime"; no order counts, no euros).
+        id: 'upgrade',
         text: 'Upgraded the platform from **PHP 7.2 to 8.5** and moved it to new AWS servers in November 2026, with **no maintenance window** and no lost orders. I used AI coding agents and reviewed every change.',
         tags: ['lead', 'laravel', 'perf', 'ai', 'founder', 'freelance'], weight: 9.3,
       },
       {
+        id: 'warehouse',
         text: 'Built the **warehouse app** end to end (Laravel, React) for checking in, finding, and returning boxes and furniture. Staff used it on **all 120 weekdays** from April 13 to September 25, 2026.',
         tags: ['lead', 'laravel', 'founder', 'frontend', 'freelance'], weight: 9,
       },
       {
+        id: 'speed',
         text: `Cut the catalog's median server response from **${evidence.storagepal.responseBefore} to ${evidence.storagepal.responseAfter}** (local benchmark). An invoice export that never finished now runs in **${evidence.storagepal.upgrade.invoiceExport}**.`,
         tags: ['perf', 'lead', 'freelance', 'laravel'], weight: 8,
       },
       {
         text: 'Kept the **AI shopping assistant** inside business rules: the server checks its suggested cart and sets the prices.',
         tags: ['ai', 'founder', 'frontend'], weight: 5,
+      },
+      // The five below have no tags: a CV shows them only by naming them (Role.pick).
+      {
+        // 'orders' without the assistant, for a CV that gives the assistant its own bullet (no item twice).
+        id: 'checkout',
+        text: `Launched new collection pricing and a **one-page checkout** (Sep - Dec 2025). Orders were **${evidence.storagepal.ordersUp} higher** from Oct 2025 to Sep 2026 than the year before I joined (${evidence.storagepal.ordersUpNonLuggage} excluding luggage storage).`,
+        tags: [],
+      },
+      {
+        // The share: see evidence.storagepal.assistantOrderShare. It says who used the assistant, not what caused the order.
+        id: 'assistant',
+        text: `Built the **AI shopping assistant**: a customer describes or photographs what they want to store and gets a basket, and the server checks every item and sets the prices. Since August 2026, about **${evidence.storagepal.assistantOrderShare}** came from a customer who used it.`,
+        tags: [],
+      },
+      {
+        // It is a CRM, not an "inbox" (Khalil, 22 Dec 2026). Customer email runs on it since 18 Dec 2026; chat and
+        // the call log are built and switched off. The MCP server is the team's read-only connector to the production database.
+        id: 'tools',
+        text: "Built the team's own tools: a **CRM** to replace HubSpot, live for customer email since December 2026, and an **MCP server** that lets customer care, accounting, and operations ask Claude about customers, orders, and invoices (read-only, by role, audited).",
+        tags: [],
+      },
+      {
+        // The public site moved from WordPress to the platform on 17 Nov 2026; the booking bar is on the homepage and the landing pages.
+        id: 'site',
+        text: 'Replaced WordPress and a separate shop with **one website** in November 2026, and built its **booking bar**: customers put their order together on the homepage or a landing page, in French and English.',
+        tags: [],
+      },
+      {
+        // No result figure yet: orders are credited to the click date and keep arriving for about three weeks, so the
+        // six weeks after the fixes (4 Nov - 15 Dec 2026) can be read in early January 2027. Never write that ads
+        // brought more orders: all orders rose in that window, the orders credited to ads did not.
+        // The checks cover the changes Claude prepares; other logins can still change the account by hand.
+        id: 'ads',
+        text: "Took over **Google Ads** in October 2026: made the paid order the goal instead of the checkout start, recorded each order's source on our own server, and had Claude prepare each change behind **checks in code and my approval**.",
+        tags: [],
       },
     ],
   },
@@ -253,12 +298,12 @@ export const skills: SkillGroup[] = [
     id: 'ai',
     label: 'AI engineering',
     items:
-      'LLM workflows, output checks, failure recovery, backup providers, cost tracking, text-to-speech, speech-to-text, Claude Code, Codex',
+      'LLM workflows, output checks, failure recovery, backup providers, cost tracking, text-to-speech, speech-to-text, MCP servers, Claude Code, Codex',
   },
   {
     id: 'backend',
     label: 'Backend',
-    items: 'PHP 8, Laravel 8 to 13, Neos Flow, Symfony, Node.js, REST APIs, queues (Horizon), Stripe',
+    items: 'PHP 8, Laravel 8 to 13, Neos Flow, Symfony, Node.js, REST APIs, Redis queues (Horizon), Stripe',
   },
   {
     id: 'frontend',

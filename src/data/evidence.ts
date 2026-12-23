@@ -14,6 +14,10 @@ export const evidence = {
     // customer emails (August 2026, with map, entrance photos and arrival steps) vs the month before.
     // Not reproducible from the repo or the growth engine. Claim the timing, not the cause.
     arrivalCallsDown: '30%',
+    // AI shopping assistant: orders created 4 Aug - 20 Dec 2026 (not cancelled) that are linked to a stored
+    // assistant conversation, as a share of all such orders: 10.8% (8% to 15% by month). Counted 21 Dec 2026
+    // on the production database. A share only, never the counts; recent orders can still be cancelled.
+    assistantOrderShare: 'one order in ten',
     // November 2026 platform upgrade (5 to 19 Nov), from the upgrade brief (kept outside this repo).
     // Catalog: median page server time on each production server, not a full page load in a browser.
     // Smoke tool: ~1,480 requests per run, compared with the previous run. Orders: say only "no orders were lost".

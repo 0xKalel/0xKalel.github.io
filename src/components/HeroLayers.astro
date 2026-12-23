@@ -6,9 +6,9 @@
 import { Image } from 'astro:assets';
 import { heroProjects as items } from '../data/hero';
 import raven from '../assets/work/ravenclip-shot-makes.png';
-import spCatalog from '../assets/work/storagepal-catalogue-grid.png';
-import spCart from '../assets/work/storagepal-ai-cart.png';
-import spCheckout from '../assets/work/storagepal-checkout.png';
+import spBar from '../assets/work/storagepal-booking-bar.png';
+import spWhat from '../assets/work/storagepal-booking-what.png';
+import spSummary from '../assets/work/storagepal-booking-summary.png';
 
 const cells = Array.from({ length: 120 });
 ---
@@ -19,7 +19,7 @@ const cells = Array.from({ length: 120 });
       {items.map((c, i) => (
         <a class={`layer is-${c.id}`} href={`#${c.id}`} data-i={i} style={`--z:${i}`} tabindex="-1">
           <span class="layer-face">
-            {c.id === 'storagepal' && <span class="layer-phones">{[spCatalog, spCart, spCheckout].map((src) => <Image src={src} alt="" widths={[120, 240]} sizes="80px" />)}</span>}
+            {c.id === 'storagepal' && <span class="layer-phones">{[spBar, spWhat, spSummary].map((src) => <Image src={src} alt="" widths={[120, 240]} sizes="80px" />)}</span>}
             {c.id === 'sps' && <span class="layer-grid">{cells.map(() => <span />)}</span>}
             {c.id === 'ravenclip' && <Image src={raven} alt="" widths={[480, 720]} sizes="(min-width: 1024px) 340px, 60vw" />}
           </span>

@@ -23,6 +23,10 @@ export interface Role {
   skills: SkillGroup['id'][];
   /** Portfolio pages linked from this CV, in addition to the contact links. */
   links: RoleLink[];
+  /** Replaces the profile's work-mode line on this CV. */
+  workMode?: string;
+  /** For an entry id, the bullet ids to show, in that order, instead of ranking by focus. */
+  pick?: Record<string, string[]>;
 }
 
 export const roles: Role[] = [
@@ -35,6 +39,7 @@ export const roles: Role[] = [
     focus: ['lead', 'laravel', 'perf', 'frontend'],
     bullets: [5, 3, 2, 3, 3, 2],
     projectBullets: 4,
+    pick: { storagepal: ['own', 'orders', 'site', 'tools', 'upgrade', 'warehouse', 'speed'] },
     sections: ['experience', 'projects', 'skills', 'education'],
     skills: ['backend', 'frontend', 'infra', 'ai', 'practice'],
     links: [
@@ -51,6 +56,7 @@ export const roles: Role[] = [
     focus: ['ai', 'lead', 'founder', 'laravel'],
     bullets: [5, 3, 2, 3, 3, 2],
     projectBullets: 4,
+    pick: { storagepal: ['own', 'checkout', 'assistant', 'ads', 'tools', 'upgrade', 'warehouse'] },
     sections: ['projects', 'experience', 'skills', 'education'],
     skills: ['ai', 'backend', 'frontend', 'infra', 'practice'],
     links: [
@@ -68,6 +74,7 @@ export const roles: Role[] = [
     focus: ['founder', 'ai', 'lead', 'freelance'],
     bullets: [5, 3, 2, 3, 3, 2],
     projectBullets: 4,
+    pick: { storagepal: ['own', 'orders', 'site', 'ads', 'tools', 'upgrade', 'warehouse'] },
     sections: ['projects', 'experience', 'skills', 'education'],
     skills: ['backend', 'frontend', 'ai', 'infra', 'practice'],
     links: [
@@ -85,6 +92,7 @@ export const roles: Role[] = [
     focus: ['freelance', 'perf', 'laravel', 'frontend'],
     bullets: [5, 3, 2, 3, 3, 2],
     projectBullets: 4,
+    pick: { storagepal: ['own', 'orders', 'site', 'tools', 'upgrade', 'warehouse', 'speed'] },
     sections: ['experience', 'projects', 'skills', 'education'],
     skills: ['backend', 'frontend', 'infra', 'ai', 'practice'],
     links: [
@@ -97,15 +105,37 @@ export const roles: Role[] = [
     label: 'Forward deployed',
     headline: 'Forward Deployed Engineer, PHP, TypeScript, and SQL',
     summary:
-      'Full-stack engineer who works next to the people using the software. At StoragePal, I start most changes by talking with one of them.',
-    // Three focus tags: the customer bullet ties with ownership, orders, the upgrade and the warehouse app, and the weights order them.
+      'Full-stack engineer who works next to the people using the software. At StoragePal I took over customer care for a month, then rewrote its emails and rebuilt its tools from what I saw.',
+    // The focus tags rank the bullets of the entries without named ones (pick, below).
     focus: ['customer', 'founder', 'lead'],
     bullets: [5, 3, 2, 3, 3, 2],
     projectBullets: 4,
+    pick: { storagepal: ['own', 'customers', 'tools', 'orders', 'ads', 'upgrade', 'warehouse'] },
     sections: ['experience', 'projects', 'skills', 'education'],
     skills: ['practice', 'backend', 'frontend', 'ai', 'infra'],
     links: [
-      { label: 'Case study: StoragePal platform', href: '/work/storagepal/#work-from-what-people-ask-for' },
+      { label: 'Case study: StoragePal platform', href: '/work/storagepal/#work-next-to-the-people-who-use-it' },
+      { label: 'Case study: warehouse app', href: '/work/sps/' },
+      { label: 'How I work', href: '/how-i-work/' },
+    ],
+  },
+  {
+    slug: 'product-engineer',
+    label: 'Product engineer',
+    headline: 'Product Engineer, Laravel',
+    summary:
+      'I build products with Laravel and PHP and keep improving them after launch, by talking with the people who use them and measuring what changed. I work with AI coding agents every day and review what they write before it ships.',
+    workMode: 'Remote since 2012',
+    focus: ['customer', 'founder', 'lead', 'laravel'],
+    // Older jobs get fewer bullets: the first page carries the recent work.
+    bullets: [5, 4, 2, 2, 2, 1],
+    projectBullets: 3,
+    // StoragePal in a chosen order: scope, the funnel and its numbers, the ads that feed it, the people, the tools, then the upgrade and the Laravel work.
+    pick: { storagepal: ['own', 'checkout', 'site', 'assistant', 'ads', 'customers', 'tools', 'upgrade', 'warehouse'] },
+    sections: ['experience', 'projects', 'skills', 'education'],
+    skills: ['backend', 'frontend', 'ai', 'infra', 'practice'],
+    links: [
+      { label: 'Case study: StoragePal platform', href: '/work/storagepal/' },
       { label: 'Case study: warehouse app', href: '/work/sps/' },
       { label: 'How I work', href: '/how-i-work/' },
     ],

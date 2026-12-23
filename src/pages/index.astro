@@ -15,9 +15,10 @@ import { evidence, type ProjectId } from '../data/evidence';
 import { defaultRole } from '../data/roles';
 import { postHref } from '../lib/blog';
 import Stat from '../components/Stat.astro';
-import catalogue from '../assets/work/storagepal-catalogue.png';
-import checkout from '../assets/work/storagepal-checkout.png';
-import transport from '../assets/work/storagepal-transport.png';
+// The booking bar on a short phone screen (1170 x 1602), so each step fits whole in the strip's frame.
+import barStart from '../assets/work/storagepal-strip-bar.png';
+import barWhat from '../assets/work/storagepal-strip-what.png';
+import barSummary from '../assets/work/storagepal-strip-summary.png';
 // Three videos RavenClip made: the generated frames cropped out of ravenclip-shot-visuals.png, so their captions stay readable.
 import ravenVideos from '../assets/work/ravenclip-videos.png';
 
@@ -26,11 +27,11 @@ const [latest] = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.
 
 const years = new Date().getFullYear() - 2012;
 
-// A booking in the order the app takes it (selection, reservation, payment), one step per phone.
+// A booking in the order the booking bar takes it (the bar, what to store, the summary), one step per phone.
 const phones = [
-  { src: catalogue, step: 'Choose what to store', alt: 'StoragePal catalog categories and item selection' },
-  { src: transport, step: 'Collection details set the price', alt: 'A StoragePal collection quote based on the address details' },
-  { src: checkout, step: 'Pay on one page', alt: 'StoragePal payment details together on one page' },
+  { src: barStart, step: 'Start in the booking bar', alt: 'The StoragePal booking bar on the homepage: what, how, when, and a summary button' },
+  { src: barWhat, step: 'Type what to store', alt: 'The What step of the StoragePal booking bar: items found by search, with the monthly price' },
+  { src: barSummary, step: 'Check the summary, then pay', alt: 'The StoragePal booking summary: what, how, and the amount due before payment' },
 ];
 
 const principles = [
