@@ -130,8 +130,13 @@ export const roles: Role[] = [
     // Older jobs get fewer bullets: the first page carries the recent work.
     bullets: [5, 4, 2, 2, 2, 1],
     projectBullets: 3,
-    // StoragePal in a chosen order: scope, the funnel and its numbers, the ads that feed it, the people, the tools, then the upgrade and the Laravel work.
-    pick: { storagepal: ['own', 'checkout', 'site', 'assistant', 'ads', 'customers', 'tools', 'upgrade', 'warehouse'] },
+    // StoragePal in the order a Laravel product role asks for it: scope, the Laravel app, PHP with tests and AI agents,
+    // the people, then the funnel and its numbers, the tools, and the ads.
+    // Black and Yellow: the pipelines line instead of the in-house frameworks one.
+    pick: {
+      storagepal: ['own', 'warehouse-laravel', 'upgrade-tests', 'customers', 'checkout', 'site', 'assistant', 'tools', 'ads'],
+      blackyellow: ['ticketing', 'cicd'],
+    },
     sections: ['experience', 'projects', 'skills', 'education'],
     skills: ['backend', 'frontend', 'ai', 'infra', 'practice'],
     links: [

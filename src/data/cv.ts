@@ -42,7 +42,8 @@ export const profile = {
 export const experience: Entry[] = [
   {
     id: 'storagepal',
-    title: 'Lead Developer',
+    // The title StoragePal would confirm (Khalil, 23 Dec 2026). Never "Lead Developer" as the job title.
+    title: 'Software Engineer',
     org: 'StoragePal',
     url: 'https://storagepal.fr',
     location: 'Paris, remote',
@@ -87,6 +88,21 @@ export const experience: Entry[] = [
         id: 'speed',
         text: `Cut the catalog's median server response from **${evidence.storagepal.responseBefore} to ${evidence.storagepal.responseAfter}** (local benchmark). An invoice export that never finished now runs in **${evidence.storagepal.upgrade.invoiceExport}**.`,
         tags: ['perf', 'lead', 'freelance', 'laravel'], weight: 8,
+      },
+      {
+        // 'upgrade' plus the tests, for a CV that has to show a test pipeline. The pipeline runs the unit tests on
+        // every push and before the deploy to test; stage and production ship that tested commit (the platform's
+        // pipeline file, read 23 Dec 2026). The counts are the upgrade's (evidence.storagepal.upgrade).
+        id: 'upgrade-tests',
+        text: `Upgraded the platform from **PHP 7.2 to 8.5** and moved it to new AWS servers in November 2026, with **no maintenance window** and no lost orders. I used AI coding agents and reviewed every change. Unit tests went from **${evidence.storagepal.upgrade.testsBefore} to ${evidence.storagepal.upgrade.testsAfter}**, and the pipeline runs them before every deploy.`,
+        tags: [],
+      },
+      {
+        // 'warehouse' with Laravel in bold and the tests, for a Laravel role. The test count and its date are the
+        // case study's (work/sps): run by hand, outside CI, so never "a test pipeline" for this app.
+        id: 'warehouse-laravel',
+        text: 'Built the **warehouse app** end to end with **Laravel** and React, for checking in, finding, and returning boxes and furniture. Staff used it on **all 120 weekdays** from April 13 to September 25, 2026, and the code had 659 test methods as of September 15.',
+        tags: [],
       },
       {
         text: 'Kept the **AI shopping assistant** inside business rules: the server checks its suggested cart and sets the prices.',
@@ -166,6 +182,10 @@ export const experience: Entry[] = [
     org: 'Singularity Creations',
     location: 'Estonia, remote',
     period: 'Dec 2022 - May 2023',
+    // A stack line on an older job only where it says what the bullets do not: Laravel in production, as Khalil
+    // confirmed on 23 Dec 2026 (Singularity and Mawaki3 yes; Aviadmin and Black and Yellow no; Atlas names it in a bullet).
+    // Five stack lines pushed three CVs to a third page.
+    stack: 'PHP, Laravel, MySQL',
     bullets: [
       {
         text: 'Improved application performance by **60%** through MySQL query and index tuning.',
@@ -211,6 +231,7 @@ export const experience: Entry[] = [
     period: 'Jan 2018 - Jun 2020',
     bullets: [
       {
+        id: 'ticketing',
         text: 'Shipped a ticketing system used by **major UK retailers**.',
         tags: ['freelance', 'founder', 'lead'],
         weight: 8,
@@ -221,6 +242,7 @@ export const experience: Entry[] = [
         weight: 6,
       },
       {
+        id: 'cicd',
         text: 'Introduced Docker and CI/CD pipelines across environments.',
         tags: ['lead', 'freelance'],
         weight: 5,
@@ -233,6 +255,7 @@ export const experience: Entry[] = [
     org: 'Mawaki3 Development Agency',
     location: 'Algeria',
     period: 'Jun 2012 - Jan 2018',
+    stack: 'PHP, Laravel',
     bullets: [
       {
         text: 'Grew the agency from **2 to 7 developers** and delivered **300 projects** for clients around the world through freelancer.com, plus direct client work.',
@@ -266,12 +289,14 @@ export const projects: Entry[] = [
         weight: 10,
       },
       {
-        text: 'Built a **video pipeline that resumes after failures**, with saved stages, locks to prevent duplicate work, parallel voice and visuals, and backup providers.',
+        // Queues: Redis with Horizon, a systemd service on the server (config/horizon.php and scripts/deploy.sh, read 23 Dec 2026).
+        text: 'Built a **video pipeline that resumes after failures** on Laravel queues (Redis, Horizon), with saved stages, locks to prevent duplicate work, parallel voice and visuals, and backup providers.',
         tags: ['ai', 'lead', 'founder'],
         weight: 9,
       },
       {
-        text: 'Added checks on AI output structure, pulled on-screen numbers from data sources, and tracked API cost per video.',
+        // Outside data: news from RSS feeds and GDELT, match data from API-Football (app/News, app/Sports).
+        text: 'Pulled news from RSS feeds and match data from a football API, so on-screen numbers come from data sources, not the model. Added checks on AI output structure and tracked API cost per video.',
         tags: ['ai', 'founder'],
         weight: 8,
       },
