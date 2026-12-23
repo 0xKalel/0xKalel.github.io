@@ -124,7 +124,9 @@ export const experience: Entry[] = [
         // brought more orders: all orders rose in that window, the orders credited to ads did not.
         // The checks cover the changes Claude prepares; other logins can still change the account by hand.
         id: 'ads',
-        text: "Took over **Google Ads** in October 2026: made the paid order the goal instead of the checkout start, recorded each order's source on our own server, and had Claude prepare each change behind **checks in code and my approval**.",
+        // The MCP server is the growth engine (read-only: Ads, Search Console, GA4, the orders database; checked in its code, 23 Dec 2026).
+        // Never "my first changes went too fast" as the way in (Khalil, 23 Dec 2026), and never "not on Google's estimates".
+        text: "Took over **Google Ads** in October 2026 and run it from data through **my own MCP server** (Google Ads, Search Console, GA4, our orders database): made the paid order the goal, recorded each order's source on our own server, and had Claude prepare each change behind **checks in code and my approval**.",
         tags: [],
       },
     ],

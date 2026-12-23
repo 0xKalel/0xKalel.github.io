@@ -272,7 +272,15 @@ Customer care answered customers in HubSpot. In December 2026 I built our own CR
 
 In October 2026 I took over our Google Ads. The account's goal was the checkout start, so I made it the paid order, and our own server now records where each order comes from: an ad click, a search, or ChatGPT.
 
-My first changes went too fast to measure. So I built checks in code around the account. Claude now reads the numbers and prepares each change, and can't apply one by itself.
+I run the account from data, not from the dashboard. I built my own MCP server that Claude Code works through. It joins Google Ads, keyword research, Search Console, GA4, and our own orders database.
+
+<div class="post-cards not-prose">
+  <div class="card fx"><span class="post-icon"><Icon name="ph:magnifying-glass" aria-hidden="true" /></span><h3>Who searches</h3><p>Search demand by market and by intent: people in Paris, or people abroad searching for Paris, mostly tourists who want a locker.</p></div>
+  <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:scales" aria-hidden="true" /></span><h3>What to buy</h3><p>The auction price of a click against what an order is worth to us. So I know which searches to buy, and up to what price.</p></div>
+  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:receipt" aria-hidden="true" /></span><h3>What sold</h3><p>Our own server records which ad each paid order came from, so a campaign is judged on paid orders.</p></div>
+</div>
+
+Claude reads the numbers and prepares each change, and can't apply one by itself.
 
 <figure class="post-flow card not-prose fx">
   <ol>

@@ -26,7 +26,7 @@ Coding agents help me write code, investigate problems, and test changes. I deci
 
 Before a change, I write down the requirements and limits. Then I check the result with regression tests, static analysis, and browser or API tests. If a check misses a problem, I improve the check. For an example, read [my postmortem of a syntax error in production](/blog/2026/09/25/ravenclip-engineering/#postmortem-a-syntax-error-in-production).
 
-Some checks stand between the agent and production. On StoragePal's Google Ads account, [Claude prepares each change and can't apply one by itself](/work/storagepal/#let-ai-prepare-the-change-and-keep-the-decision): code checks it and I approve it. I built that after my first changes there went too fast.
+Some checks stand between the agent and production. On StoragePal's Google Ads account, [Claude prepares each change and can't apply one by itself](/work/storagepal/#let-ai-prepare-the-change-and-keep-the-decision): code checks it and I approve it. It reads the account through an MCP server I built, which joins the ads, the analytics, and our own orders.
 
 ## Pay attention after launch
 
