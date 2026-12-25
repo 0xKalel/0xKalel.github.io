@@ -31,9 +31,11 @@ export interface Role {
 
 export const roles: Role[] = [
   {
-    slug: 'lead-fullstack',
-    label: 'Lead full-stack',
-    headline: 'Lead Full-Stack Engineer, Laravel and React',
+    // Was lead-fullstack until 26 Dec 2026 (Khalil: senior, not lead); astro.config redirects the old page and
+    // scripts/pdf.mjs keeps the old PDF name.
+    slug: 'senior-fullstack',
+    label: 'Senior full-stack',
+    headline: 'Senior Full-Stack Engineer, Laravel and React',
     summary:
       "I've built software since 2012, and at StoragePal I took over a live platform.",
     focus: ['lead', 'laravel', 'perf', 'frontend'],
@@ -125,7 +127,6 @@ export const roles: Role[] = [
     headline: 'Product Engineer, Laravel',
     summary:
       'I build products with Laravel and PHP and keep improving them after launch, by talking with the people who use them and measuring what changed. I work with AI coding agents every day and review what they write before it ships.',
-    workMode: 'Remote since 2012',
     focus: ['customer', 'founder', 'lead', 'laravel'],
     // Older jobs get fewer bullets: the first page carries the recent work.
     bullets: [5, 4, 2, 2, 2, 1],

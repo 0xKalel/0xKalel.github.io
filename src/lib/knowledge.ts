@@ -41,6 +41,8 @@ function stripMdx(source: string, name: string, headingShift = 0): string {
     .replace(/^---[\s\S]*?\n---/, '')
     .replace(/```[\s\S]*?```/g, (fence) => `\u0000${fences.push(fence) - 1}\u0000`)
     .replace(/^import\s.*$/gm, '')
+    // MDX comments are notes for editors, never page text: keep them out of the assistant's knowledge.
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
     .replace(/<([A-Z]\w*)[\s\S]*?<\/\1>/g, '')
     .replace(/<[A-Z][\s\S]*?\/>/g, '')
     .replace(/<\/?[a-z][^>]*>/g, ' ');
@@ -117,7 +119,7 @@ source of truth for the "ask about my work" assistant on that site.
 
 ## Profile
 Name: ${profile.name}
-Title: Lead full-stack engineer, building since 2012
+Title: Senior full-stack engineer, building since 2012
 Location: ${profile.location}
 Work mode: ${profile.workMode}
 Languages: ${profile.languages}

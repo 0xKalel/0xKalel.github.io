@@ -31,7 +31,8 @@ export interface Entry {
 export const profile = {
   name: 'Khalil Hebachi',
   location: 'Annaba, Algeria (GMT+1)',
-  workMode: 'Remote, or open to relocation to Europe, Canada, or the US',
+  // Remote only (Khalil, 26 Dec 2026): no relocation line anywhere.
+  workMode: 'Remote since 2012',
   email: 'hebachikhalil@gmail.com',
   site: 'https://0xkalel.github.io',
   linkedin: 'https://www.linkedin.com/in/hebachi-khalil/',
@@ -57,13 +58,15 @@ export const experience: Entry[] = [
     bullets: [
       {
         id: 'own',
-        text: "Own all of StoragePal's software (website and booking, staff admin tool, warehouse app) from planning to production support, plus its servers, analytics, and Google Ads.",
+        // No "from planning to production support": Khalil rejects lists of what he does all day (24 Dec 2026).
+        text: "Own all of StoragePal's software (website and booking bar, staff admin tool, warehouse app), plus its servers, analytics, and Google Ads.",
         tags: ['lead', 'founder', 'freelance', 'laravel'], weight: 10,
       },
       {
         // Forward-deployed CV only. Timing, not cause: see evidence.storagepal.arrivalCallsDown.
         id: 'customers',
-        text: `Work with customers, customer care, the operations team, and the CEO every day. After I rewrote our emails in August 2026, calls asking how to find the warehouse fell **${evidence.storagepal.arrivalCallsDown}** the next month.`,
+        // The customer care month: "for a month", no month named (Khalil, 26 Dec 2026).
+        text: `Work with customers, customer care, the operations team, and the CEO every day. After I rewrote our emails, calls asking how to find the warehouse fell **${evidence.storagepal.arrivalCallsDown}** the next month.`,
         tags: ['customer'], weight: 9.8,
       },
       {
@@ -131,7 +134,8 @@ export const experience: Entry[] = [
       {
         // The public site moved from WordPress to the platform on 17 Nov 2026; the booking bar is on the homepage and the landing pages.
         id: 'site',
-        text: 'Replaced WordPress and a separate shop with **one website** in November 2026, and built its **booking bar**: customers put their order together on the homepage or a landing page, in French and English.',
+        // New site 17 Nov 2026; the booking bar live 9 Dec 2026 (never "November" for the bar).
+        text: 'Moved the website off WordPress in November 2026, and built its **booking bar** in December: five booking pages in one, with no sign-in or checkout page.',
         tags: [],
       },
       {
@@ -330,7 +334,7 @@ export const skills: SkillGroup[] = [
   {
     id: 'backend',
     label: 'Backend',
-    items: 'PHP 8, Laravel 8 to 13, Neos Flow, Symfony, Node.js, REST APIs, Redis queues (Horizon), Stripe',
+    items: 'PHP 8, Laravel 5 to 13, Neos Flow, Symfony, Node.js, REST APIs, Redis queues (Horizon), Stripe',
   },
   {
     id: 'frontend',

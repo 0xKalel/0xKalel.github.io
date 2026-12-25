@@ -1,5 +1,6 @@
 // Renders every CV role to dist/cv/<slug>.pdf from the built site.
 // Runs after `astro build`; uses the same pages people see, printed by Chromium.
+import { copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
@@ -23,6 +24,12 @@ try {
       printBackground: true,
     });
     console.log(`cv/${role.slug}.pdf`);
+  }
+  // PDFs of renamed CVs, under their old names, for links already sent (astro.config redirects the pages).
+  const renamed = { 'lead-fullstack': 'senior-fullstack' };
+  for (const [from, to] of Object.entries(renamed)) {
+    await copyFile(fileURLToPath(new URL(`../dist/cv/${to}.pdf`, import.meta.url)), fileURLToPath(new URL(`../dist/cv/${from}.pdf`, import.meta.url)));
+    console.log(`cv/${from}.pdf (copy of ${to})`);
   }
 } finally {
   await browser.close();

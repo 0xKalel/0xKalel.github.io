@@ -5,12 +5,15 @@ description: Lessons from looking after StoragePal, building its warehouse app, 
 ---
 
 import Potion from '../components/pop/Potion.astro';
+import { evidence } from '../data/evidence';
 
 ## Find what’s getting in the way
 
 StoragePal was already running when I joined, and the team used the staff admin tool all day. Its screens for stored items and bookings slowed them down, so [I fixed those first](/work/storagepal/#fix-what-slowed-staff-down).
 
-I still start by asking what needs to change, who is waiting on it, and what can wait.
+What I work on next depends. Some of it is long term, like getting the platform ready for more than one market. A lot of it is what I notice when I talk with customers, customer care, the operations team, and our CEO, or when I watch session recordings. Customers never ask for an option, so I guess what would help, then check that it did.
+
+Then I ask what needs to change, who is waiting on it, and what can wait.
 
 ## Leave out what we don’t need
 
@@ -22,7 +25,7 @@ I weigh speed, data accuracy, recovery from failures, and maintenance cost, so I
 
 <Potion id="how-i-work" />
 
-Coding agents help me write code, investigate problems, and test changes. I decide what to build, how it fits together, and whether it is ready to ship.
+Coding agents help me write code, investigate problems, and test changes. I review what they write before it ships.
 
 Before a change, I write down the requirements and limits. Then I check the result with regression tests, static analysis, and browser or API tests. If a check misses a problem, I improve the check. For an example, read [my postmortem of a syntax error in production](/blog/2026/09/25/ravenclip-engineering/#postmortem-a-syntax-error-in-production).
 
@@ -32,7 +35,7 @@ Some checks stand between the agent and production. On StoragePal's Google Ads a
 
 I expected RavenClip’s customers to be people running news channels. The first to pay were an agency, an AI consulting firm, and a coach. [I changed what I built next to fit them](/work/ravenclip/#learn-from-the-people-who-pay).
 
-At StoragePal, I decide what to improve next based on errors, staff feedback, costs, and usage data.
+At StoragePal, the AI shopping assistant often stopped to ask the size of a box. I changed its rule to “add first, ask least”, and [conversations got {evidence.storagepal.assistant.shorter} shorter](/work/storagepal/#keep-ai-proposals-inside-the-business-rules). The share that ends in a paid order barely moved, so it saves customers time, but I can’t say it sells more.
 
 ---
 

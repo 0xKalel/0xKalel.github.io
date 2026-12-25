@@ -1,9 +1,9 @@
 ---
 title: StoragePal
 headline: The software behind a busy storage business.
-tagline: StoragePal stores boxes, furniture, and luggage in Paris. I decide what to build next, write and test the code, and keep the platform running.
+tagline: StoragePal stores boxes, furniture, and luggage in Paris. I own all of its software, from the website and booking to the staff admin tool and the warehouse app.
 category: Product development · Storage and logistics
-role: Product and engineering, from roadmap to production support
+role: Product and engineering for all of the software
 period: Oct 2024 - present
 stack: PHP, Neos Flow, MariaDB, JavaScript, Stripe, Gemini
 order: 1
@@ -18,30 +18,25 @@ videos:
     poster: ../../assets/media/storagepal-booking-bar.jpg
     caption: The booking bar on a phone, from the empty bar to the summary
 shots:
-  - src: ../../assets/work/storagepal-booking-bar.png
-    alt: The booking bar on a phone, filled in with the items, the drop-off, and the day
   - src: ../../assets/work/storagepal-booking-summary.png
     alt: The booking summary before payment, with what, how, and when on one screen
   - src: ../../assets/work/storagepal-ai-cart.png
     alt: A proposed cart that the customer can review and edit
   - src: ../../assets/work/storagepal-transport.png
     alt: A collection quote based on the address details
-  - src: ../../assets/work/storagepal-catalogue.png
-    alt: Catalog categories and item selection
-  - src: ../../assets/work/storagepal-checkout.png
-    alt: Payment details together on one page
 ---
 
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import catalog2024 from '../../assets/work/storagepal-catalogue-2024.png';
-import checkout from '../../assets/work/storagepal-checkout.png';
-import transport from '../../assets/work/storagepal-transport.png';
 import bookingBar from '../../assets/work/storagepal-booking-bar.png';
-import bookingWhat from '../../assets/work/storagepal-booking-what.png';
 import crm from '../../assets/work/storagepal-crm.png';
 import { evidence } from '../../data/evidence';
 import Potion from '../../components/pop/Potion.astro';
+
+{/* Order follows the Hospitable letter (Dec 2026): where the work comes from, an example, what it added up to
+    (booking bar, assistant, CRM), how it is built (the upgrade), Google Ads, then the earlier work.
+    Short pieces only: a section that needs more than three or four sentences becomes cards or a list. */}
 
 ## A business already in operation
 
@@ -61,114 +56,61 @@ I also built the [warehouse app](/work/sps/) end to end.
 
 ## Work next to the people who use it
 
-I talk with customers, customer care, the operations team, and the CEO every day, and I watch recordings of real visits to the site. Customers never ask for a feature, so I guess what would help from what I see. For a month in 2026 I took over customer care myself, and changed its emails, tools, and screens.
+{/* Where the work comes from "depends" (Khalil, 23 Dec 2026): long-term goals, what he notices, session
+    recordings. Never "they asked" or "they told me", never one source as the whole rule. */}
+
+What I work on depends. Some of it is long term, like getting the platform ready for more than one market. A lot of it is what I notice when I talk with customers, customer care, the operations team, and the CEO, or when I watch recordings of real visits to the site. Customers never ask for an option, so I guess what would help, then check that it did.
+
+For example, I took over customer care for a month and changed three things.
 
 <div class="post-cards not-prose">
-  <div class="card fx"><span class="post-icon"><Icon name="ph:users" aria-hidden="true" /></span><h3>Customers</h3><p>Our emails were missing what customers kept calling about, so I rewrote them and added the warehouse map and entrance photos.</p></div>
-  <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:headset" aria-hidden="true" /></span><h3>Customer care</h3><p>They find a caller by phone number and see what's stored, what's owed, and the next bill on one screen.</p></div>
-  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:warehouse" aria-hidden="true" /></span><h3>Operations team</h3><p>I keep the warehouse app up to date for them, and built the collection pricing with the transport team.</p></div>
+  <div class="card fx"><span class="post-icon"><Icon name="ph:envelope-simple" aria-hidden="true" /></span><h3>Emails</h3><p>They were missing what customers kept calling about, like where to drop off their things, so I added the address, a map link, and entrance photos. I also got payment reminders out of Gmail’s Promotions tab.</p></div>
+  <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:headset" aria-hidden="true" /></span><h3>Tools</h3><p>The team can find a customer by phone number and reschedule a collection from the staff admin tool.</p></div>
+  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:list-magnifying-glass" aria-hidden="true" /></span><h3>Pages</h3><p>I reworked the customers list, the customer page, and many others, so what matters most comes first.</p></div>
 </div>
 
 <dl class="post-figures not-prose">
-  <div class="fx"><dt>{evidence.storagepal.arrivalCallsDown}</dt><dd>fewer calls asking how to find the warehouse in the month after the new emails went out in August 2026 than in the month before. Source: our phone system.</dd></div>
+  <div class="fx"><dt>{evidence.storagepal.arrivalCallsDown}</dt><dd>fewer calls asking how to find the warehouse in the month after the new emails went out than in the month before. Source: our phone system.</dd></div>
 </dl>
 
-## Fix what slowed staff down
+## Let customers book on the page they land on
 
-Staff use the stored items and bookings screens every day, so I fixed those before building anything new.
+In November 2026 I moved the website from WordPress onto the platform. In December I built its booking bar: one block, reused on the homepage and the landing pages.
 
 <div class="post-split not-prose">
   <div class="card post-no fx">
-    <p class="post-split-label"><Icon name="ph:warning-circle" aria-hidden="true" /> Before</p>
+    <p class="post-split-label"><Icon name="ph:warning-circle" aria-hidden="true" /> Before: {evidence.storagepal.bookingPagesBefore} pages to book</p>
     <ul>
-      <li>Filtering and paging ran in application code</li>
-      <li>Exports loaded every row at once</li>
+      <li>The site page, then the catalog</li>
+      <li>A reservation page</li>
+      <li>A sign-in page</li>
+      <li>A checkout page</li>
     </ul>
   </div>
   <div class="card fx" style="--d:70ms">
-    <p class="post-split-label"><Icon name="ph:check-circle" aria-hidden="true" /> After</p>
+    <p class="post-split-label"><Icon name="ph:check-circle" aria-hidden="true" /> After: one bar, on the page itself</p>
     <ul>
-      <li>Filtering and paging run in the database</li>
-      <li>Exports run in batches</li>
-      <li><strong>12 screens</strong> in the staff admin tool share one system for columns, filters, sorting, and exports</li>
+      <li>What, how, and when, with the monthly price</li>
+      <li>A summary, then email and payment</li>
+      <li>No sign-in page, no checkout page</li>
     </ul>
   </div>
 </div>
 
-## Cache what customers share
-
-The catalog ran the same database queries for every visitor. I cut the number of queries and added indexes before adding the cache.
-
-<Potion id="storagepal" />
-
-<div class="post-split not-prose">
-  <div class="card fx">
-    <p class="post-split-label"><Icon name="ph:database" aria-hidden="true" /> Shared by everyone: cached</p>
-    <ul>
-      <li>Product data, one copy per language</li>
-      <li>Cleared when staff change the catalog</li>
-      <li>Expires after 24 hours as a safety net</li>
-    </ul>
-  </div>
-  <div class="card fx" style="--d:70ms">
-    <p class="post-split-label"><Icon name="ph:user" aria-hidden="true" /> Customer data: loaded on each request</p>
-    <ul>
-      <li>Cart quantities</li>
-      <li>Custom items, kept out of the shared cache</li>
-    </ul>
-  </div>
-</div>
-
-## Make payment retries safe
-
-A customer shouldn’t have to wonder whether clicking Pay again will charge them twice. I rebuilt the payment flow around the current amount due.
-
-<div class="post-media not-prose fx">
-  <div class="post-screen-img"><Image src={checkout} alt="StoragePal payment page with all payment details together" widths={[240, 480]} sizes="200px" /></div>
-  <div>
-    <h3>Payment rules</h3>
-    <ul class="post-checks">
-      <li>Charge only the current invoice</li>
-      <li>Never start a second payment while one is in progress</li>
-      <li>Retry failed payments and flag blocked payments for review</li>
-      <li>Check the payment status before each reminder</li>
-    </ul>
-  </div>
-</div>
-
-## Price collections by the real job
-
-With customer care and the transport team, I turned the details of each job into pricing rules.
-
-<div class="post-principles not-prose">
-  <div class="card post-before fx">
-    <p class="eyebrow">Before</p>
-    <div class="post-before-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <p>One flat price per region, whatever the job.</p>
-  </div>
-  <div class="card post-after fx" style="--d:70ms">
-    <p class="eyebrow">After: four inputs</p>
-    <dl class="is-4">
-      <div><dt>Distance</dt><dd>Driving distance</dd></div>
-      <div><dt>Vehicle</dt><dd>The size the job needs</dd></div>
-      <div><dt>Crew</dt><dd>How many people</dd></div>
-      <div><dt>Access</dt><dd>Floor and elevator</dd></div>
-    </dl>
-    <p class="post-after-foot"><span>Collections and returns use the same pricing rules.</span></p>
-  </div>
-</div>
-
-<div class="post-media not-prose fx">
-  <div class="post-screen-img"><Image src={transport} alt="StoragePal collection options with the price for the address" widths={[240, 480]} sizes="200px" /></div>
-  <div>
-    <h3>Customer details</h3>
-    <p>The quote uses the address, floor, and elevator the customer enters.</p>
-  </div>
+<div class="comparison not-prose">
+  <figure>
+    <div class="comparison-image"><Image src={catalog2024} alt="StoragePal catalog in October 2024 on a phone: a long list of items, each with its own quantity field" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
+    <figcaption><strong>Before:</strong> the 2024 catalog, a long list of items on its own page.</figcaption>
+  </figure>
+  <figure>
+    <div class="comparison-image"><Image src={bookingBar} alt="StoragePal booking bar on a phone, filled in: two suitcases and three boxes, drop-off, and a Saturday morning slot" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
+    <figcaption><strong>After:</strong> the booking bar on the page itself, live since December 9, 2026.</figcaption>
+  </figure>
 </div>
 
 ## Keep AI proposals inside the business rules
 
-Customers can ask the AI shopping assistant to suggest a cart. I keep the item checks and pricing on the server, so the model can’t invent a product or set its price.
+Customers can describe or photograph what they want to store, and the AI shopping assistant prepares a basket. It went live in July 2026. I keep the item checks and pricing on the server, so the model can’t invent a product or set its price.
 
 <figure class="post-flow card not-prose fx">
   <ol>
@@ -182,30 +124,34 @@ Customers can ask the AI shopping assistant to suggest a cart. I keep the item c
   </ol>
 </figure>
 
+### Add first, ask least
+
+In {evidence.storagepal.assistant.sizeQuestions} of the first conversations, the assistant stopped to ask a size: “10 boxes”, then “What size?”. So in October 2026 I changed its rule. Now it adds a medium box, says that it guessed, and lets the customer correct it.
+
+<dl class="post-figures not-prose">
+  <div class="fx"><dt><span class="post-was">{evidence.storagepal.assistant.messagesBefore} <span class="to">→</span></span> {evidence.storagepal.assistant.messagesAfter}</dt><dd>messages in an average conversation, before and after the change (August to December 2026).</dd></div>
+  <div class="fx" style="--d:70ms"><dt><span class="post-was">{evidence.storagepal.assistant.paidBefore} <span class="to">→</span></span> {evidence.storagepal.assistant.paidAfter}</dt><dd>of conversations ended in a paid order. It saves customers time, but I can’t say it sells more.</dd></div>
+  <div class="fx" style="--d:140ms"><dt>{evidence.storagepal.assistant.orderShare}</dt><dd>orders from August to December 2026 came from a customer who used the assistant.</dd></div>
+</dl>
+
+## Bring customer care into the platform
+
+Customer care answered customers in HubSpot. In December 2026 I built our own CRM inside the platform to replace it, so each conversation sits beside what the customer stores, their orders, and their invoices. I shipped what the team couldn’t work without first, and kept the rest switched off until each part is tested.
+
+<div class="post-cards not-prose">
+  <div class="card fx"><span class="post-icon"><Icon name="ph:clock-counter-clockwise" aria-hidden="true" /></span><h3>History kept</h3><p>Past conversations were copied from HubSpot into our own database.</p></div>
+  <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:envelope-simple" aria-hidden="true" /></span><h3>Email first</h3><p>The team has answered customer email from it since December 18, 2026.</p></div>
+  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:toggle-left" aria-hidden="true" /></span><h3>Off until tested</h3><p>Website chat, the call log, and sending to many customers are built and stay switched off for now.</p></div>
+</div>
+
+<figure class="post-shot not-prose fx">
+  <Image src={crm} alt="StoragePal CRM: a list of conversations, one open with its message, and a panel with the customer's storage, orders, and invoices" widths={[640, 1100, 1720]} sizes="(max-width: 767px) 100vw, 860px" />
+  <figcaption>The CRM on a test copy with made-up customers: the conversation beside the customer's storage, orders, and invoices.</figcaption>
+</figure>
+
 ## Upgrade with no maintenance window
 
-In November 2026 I spent about two and a half weeks moving the platform off years-old software. I worked with AI coding agents and reviewed every change, but ran each cloud and DNS step myself.
-
-<div class="post-split not-prose">
-  <div class="card post-no fx">
-    <p class="post-split-label"><Icon name="ph:warning-circle" aria-hidden="true" /> Before</p>
-    <ul>
-      <li>PHP 7.2, past end of life, on Neos Flow 5.2</li>
-      <li>A server set up by hand in 2020</li>
-      <li>The marketing site on a separate WordPress server</li>
-      <li>API keys in git</li>
-    </ul>
-  </div>
-  <div class="card fx" style="--d:70ms">
-    <p class="post-split-label"><Icon name="ph:check-circle" aria-hidden="true" /> After</p>
-    <ul>
-      <li><strong>PHP 8.5</strong> on Neos Flow 9.2, with MariaDB 11.4</li>
-      <li>New AWS servers built from a script</li>
-      <li>Marketing site, booking website, and staff admin tool on one host, with marketing pages as files in git</li>
-      <li>Secrets out of git, and a scanner in CI that blocks them</li>
-    </ul>
-  </div>
-</div>
+In November 2026 I moved the platform from PHP 7.2 to 8.5 and from Neos Flow 5.2 to 9.2, onto new AWS servers built from a script, in about two and a half weeks. I worked with AI coding agents and reviewed every change, but ran each cloud and DNS step myself.
 
 <figure class="post-flow card not-prose fx">
   <ol>
@@ -225,62 +171,15 @@ In November 2026 I spent about two and a half weeks moving the platform off year
   <div class="fx" style="--d:140ms"><dt><span class="post-was">{evidence.storagepal.upgrade.testsBefore} <span class="to">→</span></span> {evidence.storagepal.upgrade.testsAfter}</dt><dd>unit tests</dd></div>
 </dl>
 
-## Let customers book on the page they land on
-
-In November 2026 I replaced the WordPress site and the separate shop with one website on the platform, and built a booking bar for its homepage and landing pages. Customers put their order together there, in French or English, on the page they arrived on.
-
-<div class="comparison not-prose">
-  <figure>
-    <div class="comparison-image"><Image src={catalog2024} alt="StoragePal catalog in October 2024 on a phone: a long list of items, each with its own quantity field" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
-    <figcaption><strong>Before:</strong> the 2024 catalog, a long list of items on its own page.</figcaption>
-  </figure>
-  <figure>
-    <div class="comparison-image"><Image src={bookingBar} alt="StoragePal booking bar on a phone, filled in: two suitcases and three boxes, drop-off, and a Saturday morning slot" widths={[390, 640]} sizes="(min-width: 768px) 320px, 80vw" /></div>
-    <figcaption><strong>After:</strong> the booking bar on the page itself, with what, how, when, and the monthly price.</figcaption>
-  </figure>
-</div>
-
-<div class="post-media not-prose fx">
-  <div class="post-screen-img"><Image src={bookingWhat} alt="The What step of the StoragePal booking bar on a phone: items found by search, with the monthly price at the bottom" widths={[240, 480]} sizes="200px" /></div>
-  <div>
-    <h3>Four steps in one bar</h3>
-    <ul class="post-checks">
-      <li>What: search or describe the items, and the monthly price updates</li>
-      <li>How: drop-off, collection, or shipping</li>
-      <li>When: the day and the time slot</li>
-      <li>Summary: one screen to check before paying</li>
-    </ul>
-  </div>
-</div>
-
-## Bring customer care into the platform
-
-Customer care answered customers in HubSpot. In December 2026 I built our own CRM inside the platform to replace it, so each conversation sits beside what the customer stores, their orders, and their invoices. The plan covered email, website chat, and a call log. I shipped email first and kept the rest switched off until each part is tested.
-
-<div class="post-cards not-prose">
-  <div class="card fx"><span class="post-icon"><Icon name="ph:clock-counter-clockwise" aria-hidden="true" /></span><h3>History kept</h3><p>Past conversations were copied from HubSpot into our own database.</p></div>
-  <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:envelope-simple" aria-hidden="true" /></span><h3>Email first</h3><p>The team has answered customer email from it since December 18, 2026.</p></div>
-  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:toggle-left" aria-hidden="true" /></span><h3>Off until tested</h3><p>Website chat, the call log, and sending to many customers are built and stay switched off for now.</p></div>
-</div>
-
-<figure class="post-shot not-prose fx">
-  <Image src={crm} alt="StoragePal CRM: a list of conversations, one open with its message, and a panel with the customer's storage, orders, and invoices" widths={[640, 1100, 1720]} sizes="(max-width: 767px) 100vw, 860px" />
-  <figcaption>The CRM on a test copy with made-up customers: the conversation beside the customer's storage, orders, and invoices.</figcaption>
-</figure>
-
 ## Let AI prepare the change, and keep the decision
 
-In October 2026 I took over our Google Ads. The account's goal was the checkout start, so I made it the paid order, and our own server now records where each order comes from: an ad click, a search, or ChatGPT.
-
-I run the account from data, not from the dashboard. I built my own MCP server that Claude Code works through. It joins Google Ads, keyword research, Search Console, GA4, and our own orders database.
+In October 2026 I took over our Google Ads and made the paid order its goal, instead of the checkout start. I run it from data, not from the dashboard: Claude Code works through my own MCP server, which joins Google Ads, keyword research, Search Console, GA4, and our orders database.
 
 <div class="post-cards not-prose">
   <div class="card fx"><span class="post-icon"><Icon name="ph:magnifying-glass" aria-hidden="true" /></span><h3>Who searches</h3><p>Search demand by market and by intent: people in Paris, or people abroad searching for Paris, mostly tourists who want a locker.</p></div>
   <div class="card fx" style="--d:70ms"><span class="post-icon"><Icon name="ph:scales" aria-hidden="true" /></span><h3>What to buy</h3><p>The auction price of a click against what an order is worth to us. So I know which searches to buy, and up to what price.</p></div>
-  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:receipt" aria-hidden="true" /></span><h3>What sold</h3><p>Our own server records which ad each paid order came from, so a campaign is judged on paid orders.</p></div>
+  <div class="card fx" style="--d:140ms"><span class="post-icon"><Icon name="ph:receipt" aria-hidden="true" /></span><h3>What sold</h3><p>Our own server records where each paid order came from (an ad click, a search, or ChatGPT), so a campaign is judged on paid orders.</p></div>
 </div>
-
-Claude reads the numbers and prepares each change, and can't apply one by itself.
 
 <figure class="post-flow card not-prose fx">
   <ol>
@@ -293,3 +192,26 @@ Claude reads the numbers and prepares each change, and can't apply one by itself
     <li class="post-flow-node"><span class="post-icon"><Icon name="ph:seal-check" aria-hidden="true" /></span><strong>Approve</strong><span>I approve it and a script applies it. Claude has no other way to change the account.</span></li>
   </ol>
 </figure>
+
+## Earlier work, 2024 and 2025
+
+{/* The four sections of 2024-2025, folded into one. Their headings stay as h3 so the links to them still land:
+    #fix-what-slowed-staff-down (homepage, How I work), #cache-what-customers-share (decisionAnchor). */}
+
+### Fix what slowed staff down
+
+Filtering, paging, and exports moved into the database, and {evidence.storagepal.pages} screens in the staff admin tool now share one system for columns, filters, sorting, and exports.
+
+### Cache what customers share
+
+<Potion id="storagepal" />
+
+The catalog ran the same queries for every visitor. I cut them, added indexes, and cached the product data everyone shares, while each customer’s cart still loads on its own.
+
+### Make payment retries safe
+
+I rebuilt the payment flow around the current amount due, so clicking Pay again never starts a second payment. Failed payments retry, and blocked ones go to review.
+
+### Price collections by the real job
+
+A flat price per region became rules on distance, vehicle, crew, and building access, worked out with customer care and the transport team.
